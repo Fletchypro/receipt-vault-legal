@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Delete Account · Receipt Vault</title>
+  <meta name="description" content="Permanently delete your Receipt Vault account and associated personal data." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Receipt Vault</a>
+      <nav>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap page">
+    <article class="card panel">
+      <h1>Delete Account</h1>
+      <p class="meta">Permanently delete your Receipt Vault account and associated personal data.</p>
+
+      <section>
+        <h2>What this does</h2>
+        <p>Account deletion is permanent. It is not a temporary deactivation or disable. When we complete your request, we remove your account from our records and delete associated personal data we are not legally required to retain.</p>
+        <ul class="delete-list">
+          <li>Your Sign in with Apple account record used for Receipt Vault</li>
+          <li>Account backup and sync data stored with our authentication/backend providers</li>
+          <li>Support correspondence tied to your account, when no longer needed for the request</li>
+        </ul>
+        <p>Receipts and settings stored only on your device can also be removed in the App. If you enabled Sync with iCloud, copies in your iCloud account are controlled by Apple’s tools and your iCloud settings.</p>
+      </section>
+
+      <section>
+        <h2>How long it takes</h2>
+        <p>We complete account deletion within <strong>7 days</strong> of a valid request. You will receive a confirmation email when deletion is finished. Until then, you can contact us if you submitted the request by mistake.</p>
+      </section>
+
+      <section>
+        <h2>In the App</h2>
+        <p>You can also start deletion from Receipt Vault:</p>
+        <ol class="delete-steps">
+          <li>Open <strong>Receipt Vault</strong></li>
+          <li>Go to <strong>Settings → Account</strong></li>
+          <li>Tap <strong>Delete Account</strong> and confirm</li>
+        </ol>
+        <p>If the App opens this page to finish the process, continue with the form below.</p>
+      </section>
+
+      <section id="delete-form-section">
+        <h2>Delete your account on this page</h2>
+        <p>Use this form to initiate permanent account deletion. You do not need to email support or call customer service.</p>
+
+        <div id="delete-success" class="notice notice-success" hidden>
+          <strong>Deletion request received.</strong>
+          <p>We will permanently delete your Receipt Vault account and associated personal data within 7 days. A confirmation email will be sent when the deletion is complete.</p>
+        </div>
+
+        <form id="delete-account-form" class="delete-form" action="https://formsubmit.co/ajax/recieptvaultapp@gmail.com" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="Receipt Vault account deletion request" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <label class="field">
+            <span>Email associated with your account</span>
+            <input
+              id="account-email"
+              name="email"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              required
+              placeholder="name@example.com"
+            />
+            <span class="field-hint">Use the email tied to Sign in with Apple for Receipt Vault, if you shared one. If Apple hid your email, enter that private relay address.</span>
+          </label>
+
+          <label class="field">
+            <span>Optional: Apple user notes</span>
+            <textarea
+              id="account-notes"
+              name="notes"
+              rows="3"
+              placeholder="App version, device, or anything that helps us locate your account"
+            ></textarea>
+          </label>
+
+          <fieldset class="confirm-box">
+            <legend>Confirm permanent deletion</legend>
+            <label class="check">
+              <input id="confirm-permanent" name="confirm_permanent" type="checkbox" value="yes" required />
+              <span>I understand this permanently deletes my Receipt Vault account and associated personal data. This is not a temporary deactivation.</span>
+            </label>
+            <label class="field">
+              <span>Type <strong>DELETE</strong> to confirm</span>
+              <input
+                id="confirm-text"
+                name="confirm_text"
+                type="text"
+                autocomplete="off"
+                required
+                placeholder="DELETE"
+                spellcheck="false"
+              />
+            </label>
+          </fieldset>
+
+          <p id="delete-error" class="form-error" role="alert" hidden></p>
+
+          <button class="button danger" type="submit" id="delete-submit">
+            Permanently delete my account
+          </button>
+        </form>
+      </section>
+
+      <section>
+        <h2>After you submit</h2>
+        <p>We verify the request, delete your account record and associated personal data we control, and revoke Sign in with Apple credentials associated with Receipt Vault where applicable. Data we must keep for legal reasons, if any, will be retained only as required by law.</p>
+        <p>Questions about a pending request: <a href="mailto:recieptvaultapp@gmail.com?subject=Account%20deletion%20status">recieptvaultapp@gmail.com</a>.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>
+      <a href="support.html">Support</a> ·
+      <a href="privacy.html">Privacy Policy</a> ·
+      <a href="delete-account.html">Delete Account</a>
+    </p>
+  </footer>
+
+  <script src="delete-account.js" defer></script>
+</body>
+</html>
