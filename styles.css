@@ -10,10 +10,10 @@
   --accent: #0b6bcb;
   --accent-soft: rgba(11, 107, 203, 0.14);
   --accent-ink: #ffffff;
-  --glass: rgba(255, 255, 255, 0.42);
-  --glass-strong: rgba(255, 255, 255, 0.58);
-  --glass-tint: rgba(220, 236, 250, 0.35);
-  --line: rgba(255, 255, 255, 0.55);
+  --glass: rgba(255, 255, 255, 0.28);
+  --glass-strong: rgba(255, 255, 255, 0.44);
+  --glass-tint: rgba(210, 232, 248, 0.22);
+  --line: rgba(255, 255, 255, 0.62);
   --line-soft: rgba(16, 32, 51, 0.08);
   --specular: inset 0 1px 0 rgba(255, 255, 255, 0.75),
     inset 0 -1px 0 rgba(16, 32, 51, 0.04);
@@ -43,9 +43,9 @@
     --accent: #5bb0ff;
     --accent-soft: rgba(91, 176, 255, 0.16);
     --accent-ink: #041018;
-    --glass: rgba(18, 30, 46, 0.48);
-    --glass-strong: rgba(24, 38, 56, 0.62);
-    --glass-tint: rgba(40, 72, 104, 0.28);
+    --glass: rgba(18, 30, 46, 0.36);
+    --glass-strong: rgba(24, 38, 56, 0.52);
+    --glass-tint: rgba(40, 72, 104, 0.22);
     --line: rgba(255, 255, 255, 0.12);
     --line-soft: rgba(237, 243, 251, 0.1);
     --specular: inset 0 1px 0 rgba(255, 255, 255, 0.18),
@@ -80,10 +80,11 @@ body {
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 80% 55% at 12% -10%, rgba(11, 107, 203, 0.28), transparent 55%),
-    radial-gradient(ellipse 70% 50% at 92% 8%, rgba(32, 168, 158, 0.22), transparent 50%),
-    radial-gradient(ellipse 60% 45% at 50% 100%, rgba(120, 150, 190, 0.18), transparent 55%),
-    linear-gradient(165deg, var(--bg-deep), var(--bg-mid) 48%, #f7fafc);
+    radial-gradient(ellipse 90% 60% at 8% -8%, rgba(11, 107, 203, 0.42), transparent 58%),
+    radial-gradient(ellipse 75% 55% at 96% 4%, rgba(32, 168, 158, 0.34), transparent 52%),
+    radial-gradient(ellipse 70% 50% at 48% 108%, rgba(90, 140, 200, 0.28), transparent 56%),
+    radial-gradient(circle at 70% 40%, rgba(180, 210, 235, 0.35), transparent 40%),
+    linear-gradient(165deg, var(--bg-deep), var(--bg-mid) 48%, #f4f8fc);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -107,20 +108,20 @@ body {
 }
 
 .atmosphere::before {
-  width: min(52vw, 420px);
-  height: min(52vw, 420px);
-  top: 8%;
-  left: -8%;
-  background: radial-gradient(circle, rgba(11, 107, 203, 0.35), transparent 68%);
+  width: min(62vw, 520px);
+  height: min(62vw, 520px);
+  top: 4%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(11, 107, 203, 0.48), transparent 68%);
   animation: orb-drift-a 18s ease-in-out infinite alternate;
 }
 
 .atmosphere::after {
-  width: min(48vw, 380px);
-  height: min(48vw, 380px);
-  top: 28%;
-  right: -10%;
-  background: radial-gradient(circle, rgba(32, 168, 158, 0.28), transparent 68%);
+  width: min(58vw, 480px);
+  height: min(58vw, 480px);
+  top: 22%;
+  right: -12%;
+  background: radial-gradient(circle, rgba(32, 168, 158, 0.4), transparent 68%);
   animation: orb-drift-b 22s ease-in-out infinite alternate;
 }
 
@@ -344,15 +345,23 @@ h1 {
 .card,
 .panel {
   background:
-    linear-gradient(155deg, var(--glass-strong), var(--glass) 48%, var(--glass-tint));
-  backdrop-filter: blur(var(--blur-strong)) saturate(1.5);
-  -webkit-backdrop-filter: blur(var(--blur-strong)) saturate(1.5);
+    linear-gradient(155deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.22) 48%, rgba(210, 232, 248, 0.18));
+  backdrop-filter: blur(var(--blur-strong)) saturate(1.65);
+  -webkit-backdrop-filter: blur(var(--blur-strong)) saturate(1.65);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow), var(--specular);
   padding: clamp(1.35rem, 3.4vw, 2.15rem);
   position: relative;
   overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  .card,
+  .panel {
+    background:
+      linear-gradient(155deg, rgba(24, 38, 56, 0.66), rgba(18, 30, 46, 0.42) 48%, rgba(40, 72, 104, 0.28));
+  }
 }
 
 .card::before,
